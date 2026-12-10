@@ -34,9 +34,9 @@ if { $list_projs eq "" } {
 ##################################################################
 
 #Add Core files for GPHDC
-add_files -norecurse {./MPHDC/HDL/ADD_1bit.vhd ./MPHDC/HDL/MCache_BRAM.vhd ./MPHDC/HDL/findMin.vhd ./MPHDC/HDL/update.vhd ./MPHDC/HDL/shift.vhd ./MPHDC/HDL/UHDC_Reg.vhd ./MPHDC/HDL/bcache_In_MUX.vhd ./MPHDC/HDL/HmmD.vhd ./MPHDC/HDL/ROT_PE.vhd ./MPHDC/HDL/HD_Package.vhd ./MPHDC/HDL/LFSR.vhd ./MPHDC/HDL/XOR_PE.vhd ./MPHDC/HDL/MCache.vhd ./MPHDC/HDL/PSUM_PE.vhd ./MPHDC/HDL/ACC.vhd ./MPHDC/HDL/MAJ_PE.vhd ./MPHDC/HDL/binary_cache.vhd ./MPHDC/HDL/control.vhd ./MPHDC/HDL/MAJ_1bit.vhd ./MPHDC/HDL/RAM.vhd ./MPHDC/HDL/HD_PE.vhd ./MPHDC/HDL/XOR_slice.vhd ./MPHDC/HDL/int_ram.vhd ./MPHDC/HDL/PSUM.vhd ./MPHDC/HDL/HDC_Interconnect.vhd ./MPHDC/HDL/inst_cache.vhd}
+add_files -norecurse {./MPHDU/HDL/ADD_1bit.vhd ./MPHDU/HDL/MCache_BRAM.vhd ./MPHDU/HDL/findMin.vhd ./MPHDU/HDL/update.vhd ./MPHDU/HDL/shift.vhd ./MPHDU/HDL/UHDC_Reg.vhd ./MPHDU/HDL/bcache_In_MUX.vhd ./MPHDU/HDL/HmmD.vhd ./MPHDU/HDL/ROT_PE.vhd ./MPHDU/HDL/HD_Package.vhd ./MPHDU/HDL/LFSR.vhd ./MPHDU/HDL/XOR_PE.vhd ./MPHDU/HDL/MCache.vhd ./MPHDU/HDL/PSUM_PE.vhd ./MPHDU/HDL/ACC.vhd ./MPHDU/HDL/MAJ_PE.vhd ./MPHDU/HDL/binary_cache.vhd ./MPHDU/HDL/control.vhd ./MPHDU/HDL/MAJ_1bit.vhd ./MPHDU/HDL/RAM.vhd ./MPHDU/HDL/HD_PE.vhd ./MPHDU/HDL/XOR_slice.vhd ./MPHDU/HDL/int_ram.vhd ./MPHDU/HDL/PSUM.vhd ./MPHDU/HDL/HDC_Interconnect.vhd ./MPHDU/HDL/inst_cache.vhd}
 
-source ./MPHDC/GPHDC_Core.tcl
+source ./MPHDU/GPHDC_Core.tcl
 current_bd_design [get_bd_designs GPHDC_Core]
 assign_bd_address
 validate_bd_design -force
@@ -46,7 +46,7 @@ close_bd_design [get_bd_designs GPHDC_Core]
 make_wrapper -files [get_files ./myMHDU/Example_MHDU.srcs/sources_1/bd/GPHDC_Core/GPHDC_Core.bd] -top
 add_files -norecurse ./myMHDU/Example_MHDU.gen/sources_1/bd/GPHDC_Core/hdl/GPHDC_Core_wrapper.vhd
 
-source ./MPHDC/MHDU_EBAZ4205.tcl
+source ./MPHDU/MHDU_EBAZ4205.tcl
 make_wrapper -files [get_files ./myMHDU/Example_MHDU.srcs/sources_1/bd/MHDU/MHDU.bd] -top
 add_files -norecurse ./myMHDU/Example_MHDU.gen/sources_1/bd/MHDU/hdl/MHDU_wrapper.vhd
 set_property top MHDU_wrapper [current_fileset]
