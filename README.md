@@ -1,5 +1,6 @@
 # MHDU
-This repositoy provides the sources for Multi HD Units accelerator architecture
+This repositoy provides the sources for Multi HD Units accelerator architecture.
+This project is designed bases on Zynq Ultrascale+ architecture and tested on Kria KV260 evaluation board.
 Here we provide:
 1. The Architecture sources
 2. The required C libraries
