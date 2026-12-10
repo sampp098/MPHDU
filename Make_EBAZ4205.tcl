@@ -24,7 +24,7 @@ set script_folder [_tcl::get_script_folder]
 
 set list_projs [get_projects -quiet]
 if { $list_projs eq "" } {
-   create_project Example_MHDU ./myMHDU_EBAZ4205 -part xck26-sfvc784-2LV-create_project project_1 myproj -part xc7z010clg400-1
+   create_project Example_MHDU ./myMHDU_EBAZ4205 -part xc7z010clg400-1
    set_property BOARD_PART miner.ebang.com.cn:ebaz4205:part0:1.0 [current_project]
    set_property target_language VHDL [current_project]
 }
