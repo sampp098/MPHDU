@@ -24,7 +24,7 @@ set script_folder [_tcl::get_script_folder]
 
 set list_projs [get_projects -quiet]
 if { $list_projs eq "" } {
-   create_project Example_MHDU ./myMHDU -part xck26-sfvc784-2LV-c
+   create_project Example_MHDU ./myMHDU_K26 -part xck26-sfvc784-2LV-c
    set_property board_part xilinx.com:kv260_som:part0:1.4 [current_project]
    set_property target_language VHDL [current_project]
 }
@@ -42,10 +42,10 @@ validate_bd_design -force
 save_bd_design
 close_bd_design [get_bd_designs GPHDC_Core]
 
-make_wrapper -files [get_files ./myMHDU/Example_MHDU.srcs/sources_1/bd/GPHDC_Core/GPHDC_Core.bd] -top
-add_files -norecurse ./myMHDU/Example_MHDU.gen/sources_1/bd/GPHDC_Core/hdl/GPHDC_Core_wrapper.vhd
+make_wrapper -files [get_files ./myMHDU_K26/Example_MHDU.srcs/sources_1/bd/GPHDC_Core/GPHDC_Core.bd] -top
+add_files -norecurse ./myMHDU_K26/Example_MHDU.gen/sources_1/bd/GPHDC_Core/hdl/GPHDC_Core_wrapper.vhd
 
 source ./MPHDU/MHDU_K26.tcl
-make_wrapper -files [get_files ./myMHDU/Example_MHDU.srcs/sources_1/bd/MHDU/MHDU.bd] -top
-add_files -norecurse ./myMHDU/Example_MHDU.gen/sources_1/bd/MHDU/hdl/MHDU_wrapper.vhd
-set_property top MHDU_wrapper [current_fileset]
+make_wrapper -files [get_files ./myMHDU_K26/Example_MHDU.srcs/sources_1/bd/MHDU/MHDU.bd] -top
+add_files -norecurse ./myMHDU_K26/Example_MHDU.gen/sources_1/bd/MHDU/hdl/MHDU_SOC_wrapper.vhd
+set_property top MHDU_SOC_wrapper [current_fileset]
